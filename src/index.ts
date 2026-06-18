@@ -1,3 +1,4 @@
+import http from 'http';
 import mongoose from 'mongoose';
 import { TicketClient } from './client';
 import { env } from './config';
@@ -39,4 +40,15 @@ process.on('uncaughtException', (err) => {
 main().catch((err) => {
   logger.error('Fatal error during startup', { error: String(err) });
   process.exit(1);
+});
+
+// ─── Dummy HTTP Server ──────────────────────────────────────
+const PORT = process.env.PORT || 3000;
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end(`Bot is running live! Path: ${req.url}`);
+});
+
+server.listen(PORT, () => {
+  console.log(`[INFO] Dummy server listening on port ${PORT}`);
 });
